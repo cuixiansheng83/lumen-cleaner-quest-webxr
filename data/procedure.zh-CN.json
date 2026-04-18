@@ -1,0 +1,107 @@
+{
+  "protocolName": "管腔器械清理 VR 训练流程",
+  "version": "0.1-demo",
+  "safetyNotice": "此流程仅用于 VR 培训原型。真实清洗消毒必须以器械厂家 IFU、本院感染控制制度、清洗剂/设备说明书和监管要求为准。",
+  "steps": [
+    {
+      "id": "verify_ifu",
+      "title": "核对器械与 IFU",
+      "instruction": "确认器械型号、可拆卸部件、管腔数量、适配刷径、清洗剂要求和禁忌事项。",
+      "requiredTool": "none",
+      "requiredTarget": "confirm",
+      "minSeconds": 0,
+      "successCriteria": "已完成核对并准备对应工具。",
+      "riskNote": "不要把示例时间当作临床参数；不同器械的管腔直径、长度和材料要求可能完全不同。"
+    },
+    {
+      "id": "pre_rinse_surface",
+      "title": "外表面预冲洗",
+      "instruction": "选择水枪，对器械外表面和开口处进行低飞溅预冲洗，去除可见污染物。",
+      "requiredTool": "waterJet",
+      "requiredTarget": "lumen",
+      "minSeconds": 5,
+      "successCriteria": "外表面可见污染物明显减少。",
+      "riskNote": "避免高压飞溅；按防护要求佩戴面屏、手套和防水围裙。"
+    },
+    {
+      "id": "syringe_flush",
+      "title": "管腔注射冲洗",
+      "instruction": "选择注射器，从管腔入口缓慢推注清洗液，保持液体从远端流出。",
+      "requiredTool": "syringe",
+      "requiredTarget": "lumen",
+      "minSeconds": 6,
+      "successCriteria": "管腔形成连续通路，远端可见稳定流出。",
+      "riskNote": "堵塞时不要强行加压；应按 IFU 重新拆解、浸润或更换合适接头。"
+    },
+    {
+      "id": "brush_lumen",
+      "title": "匹配刷径刷洗管腔",
+      "instruction": "选择管腔刷，沿同一方向完全通过管腔，刷头应从远端露出后再回退。",
+      "requiredTool": "brush",
+      "requiredTarget": "lumen",
+      "minSeconds": 8,
+      "successCriteria": "刷洗覆盖全长，管腔内壁污染物明显减少。",
+      "riskNote": "刷径过小无效，过大可能损伤器械；必须匹配 IFU 推荐规格。"
+    },
+    {
+      "id": "post_brush_rinse",
+      "title": "刷洗后反复冲洗",
+      "instruction": "重新选择水枪，沿管腔冲洗，把刷洗松动的污染物排出。",
+      "requiredTool": "waterJet",
+      "requiredTarget": "lumen",
+      "minSeconds": 6,
+      "successCriteria": "流出液变清，管腔入口与出口无明显残留。",
+      "riskNote": "如仍有可见残留，应回到刷洗步骤，而不是直接进入消毒或灭菌。"
+    },
+    {
+      "id": "enzyme_soak",
+      "title": "酶洗浸泡",
+      "instruction": "选择酶洗槽，将器械完全浸没，确保管腔内充满清洗液并排除气泡。",
+      "requiredTool": "enzymeBath",
+      "requiredTarget": "none",
+      "minSeconds": 6,
+      "successCriteria": "管腔与外表面均接触清洗液。",
+      "riskNote": "真实浓度、水温和浸泡时间必须按清洗剂说明书执行。"
+    },
+    {
+      "id": "ultrasonic_clean",
+      "title": "超声清洗",
+      "instruction": "选择超声清洗机，让管腔保持充液状态并避免器械相互碰撞。",
+      "requiredTool": "ultrasonic",
+      "requiredTarget": "none",
+      "minSeconds": 6,
+      "successCriteria": "完成设备设定周期，器械放置稳定。",
+      "riskNote": "不是所有器械都允许超声清洗；先核对器械 IFU。"
+    },
+    {
+      "id": "final_flush",
+      "title": "终末漂洗",
+      "instruction": "选择注射器，用适宜水质对管腔和外表面进行终末漂洗。",
+      "requiredTool": "syringe",
+      "requiredTarget": "lumen",
+      "minSeconds": 5,
+      "successCriteria": "清洗剂残留被充分去除。",
+      "riskNote": "水质要求按本院规范和器械用途确定。"
+    },
+    {
+      "id": "dry_lumen",
+      "title": "管腔干燥",
+      "instruction": "选择气枪，从近端向远端吹干管腔，外表面同步擦干。",
+      "requiredTool": "airGun",
+      "requiredTarget": "lumen",
+      "minSeconds": 5,
+      "successCriteria": "管腔无可见水滴，外表面干燥。",
+      "riskNote": "潮湿残留会影响后续包装、灭菌或储存质量。"
+    },
+    {
+      "id": "inspect_record",
+      "title": "检查并记录",
+      "instruction": "选择检查灯，确认管腔通畅、无可见污染、无损坏，再导出训练记录。",
+      "requiredTool": "inspectionLight",
+      "requiredTarget": "confirm",
+      "minSeconds": 0,
+      "successCriteria": "完成质量检查与记录。",
+      "riskNote": "真实场景可增加蛋白残留、ATP 或放大镜检查等本院要求的质控项。"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quest 管腔器械清理训练</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app-shell">
+      <section id="scene-wrap" aria-label="三维训练场景">
+        <div id="xr-button-anchor"></div>
+        <div id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside id="hud" aria-label="训练状态">
+        <p class="eyebrow">Meta Quest 3S / WebXR</p>
+        <h1>管腔器械清理训练</h1>
+        <p id="protocol-note">载入流程中...</p>
+
+        <div class="meter" aria-label="流程进度">
+          <span id="meter-fill"></span>
+        </div>
+
+        <dl class="status-list">
+          <div>
+            <dt>当前步骤</dt>
+            <dd id="step-count">-</dd>
+          </div>
+          <div>
+            <dt>已选工具</dt>
+            <dd id="selected-tool">未选择</dd>
+          </div>
+          <div>
+            <dt>得分</dt>
+            <dd id="score">100</dd>
+          </div>
+        </dl>
+
+        <h2 id="step-title">等待开始</h2>
+        <p id="step-instruction">进入 VR 后，用手柄射线选择工具，并在管腔模型上按住扳机执行。</p>
+        <p id="step-risk" class="risk"></p>
+
+        <div class="controls">
+          <button id="desktop-confirm" type="button">确认当前步骤</button>
+          <button id="download-log" type="button">导出训练记录</button>
+          <button id="restart" type="button">重新开始</button>
+        </div>
+
+        <p class="desktop-help">
+          桌面预览：数字键 1-8 选择工具，空格执行，Enter 确认，R 重置。
+        </p>
+      </aside>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
